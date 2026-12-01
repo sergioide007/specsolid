@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /autor/
+Disallow: /en/author/
 
 Sitemap: https://www.specsolid.com/sitemap.xml

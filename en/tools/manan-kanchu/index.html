@@ -1,14 +1,608 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>manan-kanchu for VS Code: code and security analysis | SpecSolid</title><meta name="description" content="manan-kanchu is an open VS Code extension combining heuristic authorship signals, vulnerability patterns, policy checks and optional AI analysis."><meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://www.specsolid.com/en/tools/manan-kanchu/"><link rel="alternate" hreflang="es" href="https://www.specsolid.com/tools/manan-kanchu/"><link rel="alternate" hreflang="en" href="https://www.specsolid.com/en/tools/manan-kanchu/"><link rel="alternate" hreflang="x-default" href="https://www.specsolid.com/en/tools/manan-kanchu/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="SpecSolid"><meta property="og:title" content="manan-kanchu for VS Code: code and security analysis | SpecSolid"><meta property="og:description" content="An open VS Code extension for reviewing risk patterns, policies and signals of AI-generated code."><meta property="og:url" content="https://www.specsolid.com/en/tools/manan-kanchu/"><meta property="og:image" content="https://www.specsolid.com/og-image.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="manan-kanchu for VS Code | SpecSolid"><meta name="twitter:description" content="An open VS Code extension for reviewing risk patterns, policies and signals of AI-generated code.">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"><link rel="stylesheet" href="/assets/css/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.specsolid.com/en/tools/manan-kanchu/#webpage","url":"https://www.specsolid.com/en/tools/manan-kanchu/","name":"manan-kanchu for VS Code: code and security analysis","inLanguage":"en","isPartOf":{"@id":"https://www.specsolid.com/#website"},"about":{"@id":"https://www.specsolid.com/tools/manan-kanchu/#software"}},{"@type":"SoftwareApplication","@id":"https://www.specsolid.com/tools/manan-kanchu/#software","name":"manan-kanchu — AI Code Detector","applicationCategory":"DeveloperApplication","operatingSystem":"Visual Studio Code","url":"https://www.specsolid.com/tools/manan-kanchu/","sameAs":["https://marketplace.visualstudio.com/items?itemName=sergioide007.manan-kanchu-code-ai","https://github.com/sergioide007/manan-kanchu-code-ai"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/license/mit/","description":"VS Code extension with heuristic authorship signals, vulnerability pattern detection, policy checks and optional AI provider analysis."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.specsolid.com/en/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://www.specsolid.com/en/tools/"},{"@type":"ListItem","position":3,"name":"manan-kanchu","item":"https://www.specsolid.com/en/tools/manan-kanchu/"}]}]}</script>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>Manan kanchu AI for VS Code — Code Security &amp; AI Detection | SpecSolid</title>
+  <meta name="description" content="Manan kanchu is a VS Code extension that detects security vulnerabilities, malicious code, and AI-generated code using heuristic and semantic analysis. 91 CWE patterns, 7 malware categories, offline analysis. Open source under the MIT license.">
+  <meta name="keywords" content="manan kanchu, VS Code, security, vulnerabilities, malicious code, AI detection, CWE, static analysis, extension, open source, MIT">
+  <meta name="robots" content="index, follow">
+
+  <!-- Canonical & Hreflang -->
+  <link rel="canonical" href="https://www.specsolid.com/en/tools/manan-kanchu/">
+  <link rel="alternate" hreflang="es" href="https://www.specsolid.com/tools/manan-kanchu/">
+  <link rel="alternate" hreflang="en" href="https://www.specsolid.com/en/tools/manan-kanchu/">
+  <link rel="alternate" hreflang="x-default" href="https://www.specsolid.com/en/tools/manan-kanchu/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Manan kanchu AI for VS Code — Code Security &amp; AI Detection">
+  <meta property="og:description" content="Detect security vulnerabilities, malicious code, and AI-generated code in your editor. 91 CWE patterns, offline heuristic analysis, and optional AI-powered semantic analysis. Open source under the MIT license.">
+  <meta property="og:url" content="https://www.specsolid.com/en/tools/manan-kanchu/">
+  <meta property="og:site_name" content="SpecSolid">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Manan kanchu AI for VS Code — Code Security &amp; AI Detection">
+  <meta name="twitter:description" content="VS Code extension to detect security vulnerabilities, malicious code, and AI-generated code. 91 CWE patterns, offline and optional semantic analysis. Open source.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/site.css">
+
+  <!-- JSON-LD: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "manan-kanchu — AI Code Detector",
+    "description": "VS Code extension that detects security vulnerabilities, malicious code, and AI-generated code using heuristic and semantic analysis.",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "VS Code",
+    "url": "https://www.specsolid.com/en/tools/manan-kanchu/",
+    "downloadUrl": "https://marketplace.visualstudio.com/items?itemName=sergioide007.manan-kanchu-code-ai",
+    "softwareVersion": "1.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SpecSolid",
+      "url": "https://www.specsolid.com"
+    },
+    "featureList": [
+      "91 vulnerability patterns with CWE references",
+      "7 categories of malicious code detection",
+      "AI-generated code detection",
+      "14 built-in policy rules plus custom rules",
+      "Offline heuristic analysis",
+      "Visual panels and reports"
+    ]
+  }
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.specsolid.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://www.specsolid.com/en/tools/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Manan kanchu AI",
+        "item": "https://www.specsolid.com/en/tools/manan-kanchu/"
+      }
+    ]
+  }
+  </script>
 </head>
-<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap nav"><a href="/en/" class="brand" aria-label="SpecSolid, home">SpecSolid</a><nav class="nav-links" aria-label="Main"><a href="/en/philosophy/">Philosophy</a><a href="/en/architecture/">Method</a><a href="/en/tools/" aria-current="page">Tools</a><a href="/en/#books">Books</a></nav><div class="nav-cta"><a class="lang-switch" href="/tools/manan-kanchu/" hreflang="es" lang="es">Español</a><a href="https://marketplace.visualstudio.com/items?itemName=sergioide007.manan-kanchu-code-ai" class="btn btn-primary btn-sm">Install extension</a></div><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><nav class="mobile-menu" id="mobileMenu" aria-label="Mobile menu"><a href="/en/philosophy/">Philosophy</a><a href="/en/architecture/">Method</a><a href="/en/tools/">Tools</a><a href="/en/tools/alpaquitay-ai/">Alpaquitay AI</a><a href="/en/#books">Books</a><a href="/tools/manan-kanchu/" hreflang="es" lang="es">Español</a></nav></header>
-<main id="main"><section class="page-hero"><div class="wrap"><ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/tools/">Tools</a></li><li aria-current="page">manan-kanchu</li></ol><p class="eyebrow">CODE ANALYSIS · VS CODE</p><h1>Review code risk signals from inside VS Code.</h1><p class="lead">manan-kanchu combines heuristic rules, vulnerability patterns and optional AI analysis to help review code, policies and scripts before integrating them.</p><div class="actions"><a class="btn btn-primary" href="https://marketplace.visualstudio.com/items?itemName=sergioide007.manan-kanchu-code-ai">Install from VS Code Marketplace</a><a class="btn btn-ghost" href="https://github.com/sergioide007/manan-kanchu-code-ai">View source code</a></div></div></section>
-<section class="section"><div class="wrap two"><article class="card tool"><h2>Look for vulnerability patterns</h2><p>The scanner includes CWE-referenced patterns for risks in application code, infrastructure as code and CI/CD pipelines. Findings point to areas for review; they do not replace a security audit.</p></article><article class="card tool"><h2>Use authorship signals carefully</h2><p>It blends heuristics with an optional semantic score. A score is a probabilistic signal: on its own, it cannot prove who wrote code or serve as conclusive evidence.</p></article><article class="card tool"><h2>Evaluate policies</h2><p>Includes security policy rules and lets you configure custom rules to fit a project's conventions.</p></article><article class="card tool"><h2>Choose how to analyze</h2><p>Heuristic analyzers can run without an AI provider. If you enable AI, you can configure local or cloud providers; code is sent to the provider you choose under its terms.</p></article></div></section>
-<section class="section alt"><div class="wrap"><article class="prose"><h2>What does manan-kanchu mean?</h2><p>The name comes from a Quechua expression the project translates as “there isn't.” The extension looks for things that should not be there: unsafe patterns, suspicious behavior or code whose origin deserves review.</p><h2>What it includes</h2><ul><li>AI-generated code analysis using heuristics and an optional AI provider.</li><li>Vulnerability patterns for application languages, IaC and continuous integration.</li><li>Detection of malicious code categories such as keyloggers, exfiltration and miners.</li><li>Built-in policy rules and custom rules.</li><li>Dashboards and reports for reviewing findings.</li></ul><h2>Responsible use</h2><p>AI and heuristic code-authorship analysis can produce false positives and false negatives. Do not use its output as the sole basis for disciplining someone, rejecting contributions or claiming where a code fragment came from. Validate every finding in context and with human review.</p><p>manan-kanchu is open source under the MIT license. Telemetry is off by default. Read the <a href="https://github.com/sergioide007/manan-kanchu-code-ai/blob/main/PRIVACY.md">privacy policy</a> and its <a href="https://github.com/sergioide007/manan-kanchu-code-ai#limitations--responsible-use">limitations and responsible-use notes</a>.</p><h2>Resources</h2><ul><li><a href="https://manan-kanchu-code-ai.specsolid.com/">manan-kanchu website and demo</a></li><li><a href="https://github.com/sergioide007/manan-kanchu-code-ai">Repository and documentation</a></li><li><a href="https://github.com/sergioide007/manan-kanchu-code-ai/issues">Report an issue</a></li></ul><p><a href="/en/tools/">Explore all SpecSolid tools</a> · <a href="/en/tools/alpaquitay-ai/">Meet Alpaquitay AI for spec-driven development</a></p></article></div></section></main>
-<footer class="site-footer"><div class="wrap"><div class="foot"><div><a href="/en/" class="brand">SpecSolid</a><p>An open community for building software with AI.</p></div><div><h2>Tools</h2><ul><li><a href="/en/tools/">All tools</a></li><li><a href="/en/tools/alpaquitay-ai/">Alpaquitay AI</a></li><li><a href="/en/tools/scrum-board-sdd/">Scrum Board SDD</a></li></ul></div><div><h2>manan-kanchu</h2><ul><li><a href="https://marketplace.visualstudio.com/items?itemName=sergioide007.manan-kanchu-code-ai">Marketplace</a></li><li><a href="https://github.com/sergioide007/manan-kanchu-code-ai">GitHub</a></li><li><a href="https://manan-kanchu-code-ai.specsolid.com/">Project website</a></li></ul></div></div><div class="foot-bottom"><span>© 2026 SpecSolid · MIT-licensed open project</span></div></div></footer><script>(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('mobileMenu');b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);m.classList.toggle('open',open);});m.addEventListener('click',function(e){if(e.target.closest('a')){b.setAttribute('aria-expanded','false');m.classList.remove('open');}});})();</script></body></html>
+<body>
+
+  <!-- ═══════════════════════════════════════════ HEADER ═══════════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="container">
+      <a href="/en/" class="site-logo" aria-label="SpecSolid — Home">SpecSolid</a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li><a href="/en/tools/alpaquitay/">Alpaquitay AI</a></li>
+          <li><a href="/en/tools/manan-kanchu/" aria-current="page">Manan kanchu</a></li>
+          <li><a href="https://github.com/AiCodeDetector/manan-kanchu-code-ai" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/tools/manan-kanchu/" class="lang-switch" aria-label="Cambiar a español">ES</a>
+        <a href="https://marketplace.visualstudio.com/items?itemName=sergioide007.manan-kanchu-code-ai" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Install Extension</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════ HERO ═══════════════════════════════════════════ -->
+    <section class="page-hero">
+      <div class="container">
+
+        <nav class="breadcrumbs" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="/en/">Home</a></li>
+            <li><a href="/en/tools/">Tools</a></li>
+            <li aria-current="page">Manan kanchu AI</li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">CODE ANALYSIS · VS CODE</p>
+
+        <h1>Detect vulnerabilities, malicious code, and AI-generated code</h1>
+
+        <p class="lead">
+          Manan kanchu is an open-source Visual Studio Code extension that analyzes your source code
+          before every commit. It combines heuristic analysis — which works entirely offline — with an
+          optional AI-powered semantic analysis mode to identify security vulnerabilities, malicious code
+          patterns, and AI-generated code fragments. 91&nbsp;vulnerability patterns with CWE references,
+          7&nbsp;malware detection categories, and 14&nbsp;built-in policy rules, all under the MIT license.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://marketplace.visualstudio.com/items?itemName=sergioide007.manan-kanchu-code-ai" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            Install from VS Code Marketplace
+          </a>
+          <a href="https://github.com/AiCodeDetector/manan-kanchu-code-ai" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            View on GitHub
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ WHAT IS IT ═══════════════════════════════════════════ -->
+    <section class="section" id="what-is-it">
+      <div class="container">
+
+        <h2>What is Manan kanchu</h2>
+
+        <p>
+          <strong>Manan kanchu</strong> comes from Quechua and means <em>"that which does not exist"</em> or
+          <em>"that which should not be there."</em> That is exactly the purpose of this tool: to find what
+          should not be present in your source code.
+        </p>
+
+        <p>
+          Designed as a pre-commit review tool, Manan kanchu inspects code files, infrastructure-as-code (IaC)
+          configurations, and CI/CD pipeline definitions looking for three major categories of issues:
+        </p>
+
+        <ul>
+          <li>
+            <strong>Security vulnerabilities</strong> — SQL injection, XSS, buffer overflows, cryptographic
+            weaknesses, authentication and authorization errors, among others, referenced with industry-standard
+            CWE identifiers.
+          </li>
+          <li>
+            <strong>Malicious code</strong> — keyloggers, data exfiltration, cryptocurrency miners, reverse
+            shells, suspicious obfuscation, file system manipulation, and other known malicious patterns.
+          </li>
+          <li>
+            <strong>AI-generated code</strong> — heuristic signals such as repetitive patterns, generic
+            variable names, stereotypical comments, and optionally a semantic score provided by a configurable
+            AI provider.
+          </li>
+        </ul>
+
+        <p>
+          The heuristic analysis runs entirely locally and without any internet connection. For deeper
+          semantic analysis, you can optionally connect an AI provider — either local (e.g., Ollama) or
+          cloud-based (e.g., an OpenAI-compatible API). No data leaves your machine unless you explicitly
+          choose to configure an external provider.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ FEATURES ═══════════════════════════════════════════ -->
+    <section class="section alt" id="features">
+      <div class="container">
+
+        <h2>Key Features</h2>
+
+        <div class="card-grid card-grid--3">
+
+          <!-- Card 1 -->
+          <div class="card">
+            <h3>AI-Generated Code Detection</h3>
+            <p>
+              Identifies code fragments that exhibit typical signs of automatic generation: repetitive
+              patterns, generic variable names (<code>data</code>, <code>result</code>, <code>temp</code>),
+              stereotypical comments, and excessively uniform code structures. Optionally, an AI provider
+              can assign a semantic score to refine detection. Results are presented with a confidence level
+              so the reviewer can make the final decision.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card">
+            <h3>91 Vulnerability Patterns</h3>
+            <p>
+              The rule base includes 91&nbsp;vulnerability patterns, each referenced with its corresponding
+              CWE identifier. It covers source code in multiple languages, infrastructure-as-code files
+              (Terraform, CloudFormation, Dockerfiles, Kubernetes manifests), and CI/CD pipeline configurations
+              (GitHub Actions, GitLab CI, Jenkins). Patterns span categories such as injection, XSS, buffer
+              overflow, cryptographic issues, authentication errors, race conditions, and more.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card">
+            <h3>7 Malicious Code Categories</h3>
+            <p>
+              Detects potentially malicious code grouped into seven categories: keyloggers and input capture,
+              data exfiltration and communication with external servers, cryptocurrency miners, reverse shells
+              and backdoors, suspicious obfuscation and unusual encoding, destructive file system manipulation,
+              and dynamic download of executable code. Each finding includes the affected line and a risk
+              explanation.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="card">
+            <h3>14 Built-In Policy Rules</h3>
+            <p>
+              Includes 14&nbsp;ready-to-use policy rules covering common practices such as banning
+              <code>eval()</code>, detecting hardcoded secrets, checking for <code>console.log</code>
+              in production, among others. Additionally, you can define custom rules in a project
+              configuration file (<code>.mananrc.json</code>) to adapt them to your team's and
+              organization's specific conventions.
+            </p>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="card">
+            <h3>Offline Analysis</h3>
+            <p>
+              All heuristic analyzers — vulnerability detection, malicious code detection, AI signals,
+              and policy rules — work completely without an internet connection. No AI provider is
+              required to get useful results. This allows you to use the tool in network-restricted
+              environments, air-gapped machines, or simply when you prefer not to send code to
+              external services.
+            </p>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="card">
+            <h3>Panels and Reports</h3>
+            <p>
+              Findings are presented in integrated VS Code panels with navigation by severity,
+              category, and file. You can review each finding individually, mark false positives,
+              apply suggested fixes, and export reports in various formats. The visual interface
+              makes code review easier and helps communicate findings within the development team.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ GETTING STARTED ═══════════════════════════════════════════ -->
+    <section class="section" id="getting-started">
+      <div class="container">
+
+        <h2>Getting Started</h2>
+
+        <p>You can have your first analysis running in less than two minutes:</p>
+
+        <ol class="steps">
+          <li>
+            <strong>Install from VS Code Marketplace.</strong>
+            Search for <em>"manan kanchu"</em> in the VS Code extensions panel or visit the
+            <a href="https://marketplace.visualstudio.com/items?itemName=sergioide007.manan-kanchu-code-ai" target="_blank" rel="noopener noreferrer">Marketplace page</a>
+            and click "Install." The extension has no additional external dependencies.
+          </li>
+          <li>
+            <strong>Open a project and run your first analysis.</strong>
+            Open your project folder in VS Code. The extension will be ready to analyze your files.
+            Run the first analysis from the Manan kanchu panel or via the command palette
+            (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> → <em>Manan kanchu: Analyze Project</em>).
+          </li>
+          <li>
+            <strong>(Optional) Configure an AI provider for semantic analysis.</strong>
+            If you want to enable deep semantic analysis, configure an AI provider in the extension
+            settings. You can use a local provider like Ollama or a cloud service compatible with the
+            OpenAI API. This step is entirely optional; the heuristic analyzers work without any provider.
+          </li>
+          <li>
+            <strong>Review findings in the results panel.</strong>
+            Results will appear organized by severity (critical, high, medium, low) and category
+            (vulnerability, malware, AI, policy). Click on any finding to navigate directly to the
+            corresponding line of code.
+          </li>
+          <li>
+            <strong>Configure custom rules to match your project conventions.</strong>
+            Create a <code>.mananrc.json</code> file in your project root to adjust thresholds,
+            enable or disable specific rules, define custom patterns, and configure file or
+            directory exclusions.
+          </li>
+        </ol>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ ANALYSIS MODES ═══════════════════════════════════════════ -->
+    <section class="section alt" id="analysis-modes">
+      <div class="container">
+
+        <h2>Analysis Modes</h2>
+
+        <p>Manan kanchu offers two complementary analysis modes that you can use independently or combined:</p>
+
+        <div class="card-grid card-grid--2">
+
+          <div class="card">
+            <h3>Heuristic Mode (Offline)</h3>
+            <p>
+              The heuristic mode works entirely without an internet connection. It uses an engine
+              based on patterns, static rules, and complexity metrics to identify issues in code.
+              This mode covers all 91&nbsp;CWE vulnerability rules, 7&nbsp;malicious code categories,
+              14&nbsp;built-in policy rules, and heuristic AI-generated code detection.
+            </p>
+            <p>
+              Complexity metrics include cyclomatic complexity, nesting depth, function length, and
+              comment density. These metrics complement pattern detection to identify code that could
+              benefit from a more detailed review.
+            </p>
+            <p>
+              <strong>Best for:</strong> environments without internet access, security policies that
+              prohibit sending code to third parties, quick pre-commit reviews, and workflows where
+              analysis speed is a priority.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>AI Mode (Optional)</h3>
+            <p>
+              The AI mode adds a layer of deep semantic analysis on top of the heuristic mode results.
+              A configurable AI provider analyzes the code context to detect complex vulnerabilities
+              that depend on program logic, evaluate the actual likelihood that a fragment is AI-generated,
+              and reduce false positives from heuristic analysis.
+            </p>
+            <p>
+              You can use local providers (such as Ollama with downloaded models) to keep all
+              processing on your machine, or cloud providers compatible with the OpenAI API for
+              greater capacity. The choice of provider and model is fully configurable.
+            </p>
+            <p>
+              <strong>Best for:</strong> in-depth security reviews, third-party code audits,
+              evaluation of external contributions, and analysis of complex codebases where
+              heuristic patterns alone may not be sufficient.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ CWE COVERAGE ═══════════════════════════════════════════ -->
+    <section class="section" id="cwe-coverage">
+      <div class="container">
+
+        <h2>CWE Coverage Areas</h2>
+
+        <p>
+          The 91&nbsp;vulnerability patterns included in Manan kanchu are organized according to MITRE's
+          CWE (<em>Common Weakness Enumeration</em>) classification. The main coverage areas include:
+        </p>
+
+        <div class="card-grid card-grid--3">
+          <div class="card">
+            <h3>Injection</h3>
+            <p>
+              SQL injection, OS command injection, LDAP injection, HTTP header injection, and
+              regular expression injection. Detects unsafe concatenation of user input in queries,
+              commands, and expressions.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Cross-Site Scripting (XSS)</h3>
+            <p>
+              Reflected, stored, and DOM-based XSS. Identifies the insertion of unsanitized data
+              into HTML, JavaScript, URL, and element attribute contexts.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Authentication &amp; Authorization</h3>
+            <p>
+              Hardcoded credentials, authentication bypass, insufficient access control, insecure
+              sessions, predictable tokens, and privilege escalation.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Cryptography</h3>
+            <p>
+              Use of deprecated algorithms (MD5, SHA-1, DES), weak keys, static initialization
+              vectors, insecure random number generators, and password storage without proper hashing.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Memory Management</h3>
+            <p>
+              Buffer overflows, use-after-free, memory leaks, integer overflows, and null pointer
+              dereference errors.
+            </p>
+          </div>
+          <div class="card">
+            <h3>File &amp; Path Handling</h3>
+            <p>
+              Directory traversal (path traversal), local and remote file inclusion, insecure
+              symbolic links, excessive file permissions, and writing to predictable temporary
+              locations.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Configuration &amp; Infrastructure</h3>
+            <p>
+              Containers running as root, unnecessarily exposed ports, secrets in unencrypted
+              environment variables, CI/CD pipelines with excessive permissions, and insecure
+              network configurations in Kubernetes manifests and Terraform files.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Race Conditions</h3>
+            <p>
+              Unsynchronized concurrent access to shared resources, time-of-check to time-of-use
+              (TOCTOU) vulnerabilities, deadlocks, and incorrect atomic operations.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Error Handling &amp; Logging</h3>
+            <p>
+              Uncaught exceptions, exposure of sensitive information in error messages and stack
+              traces, logs containing credentials or personal data, and improper error handling
+              that could reveal internal system structure.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ RESPONSIBLE USE ═══════════════════════════════════════════ -->
+    <section class="section alt" id="responsible-use">
+      <div class="container">
+
+        <h2>Responsible Use</h2>
+
+        <div class="callout callout--warning">
+          <h3>Important Notice</h3>
+          <p>
+            Manan kanchu is a code review assistance tool. Like any static analysis tool, it can produce
+            <strong>false positives</strong> (flagging safe code as problematic) and <strong>false negatives</strong>
+            (failing to detect all existing issues).
+          </p>
+        </div>
+
+        <ul>
+          <li>
+            <strong>It is not a substitute for a professional security audit.</strong>
+            Manan kanchu results should complement — never replace — manual code reviews, penetration testing,
+            and security audits performed by qualified professionals.
+          </li>
+          <li>
+            <strong>Do not use the results as the sole basis for sanctions.</strong>
+            AI-generated code detection and malicious code pattern detection rely on heuristics that may flag
+            legitimate code. Findings should be reviewed by a human before making any decisions that affect
+            people or projects.
+          </li>
+          <li>
+            <strong>Always review findings manually.</strong>
+            Each finding includes an explanation and a confidence level. It is the reviewer's responsibility
+            to evaluate whether a specific finding represents a real risk in the particular context of the project.
+          </li>
+          <li>
+            <strong>Confidence levels are indicative.</strong>
+            A high confidence score does not guarantee that the finding is correct, and a low score does not
+            guarantee that it is incorrect. Use confidence levels as a guide to prioritize review, not as a
+            definitive verdict.
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ PRIVACY ═══════════════════════════════════════════ -->
+    <section class="section" id="privacy">
+      <div class="container">
+
+        <h2>Privacy &amp; Open Source</h2>
+
+        <p>
+          Manan kanchu is open-source software published under the
+          <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener noreferrer">MIT license</a>.
+          You can audit, modify, and redistribute the source code freely.
+        </p>
+
+        <ul>
+          <li>
+            <strong>No telemetry.</strong> The extension does not collect, transmit, or store usage data,
+            analysis metrics, or any kind of information about your code or development environment.
+            Telemetry is disabled by default and there is no hidden data collection mechanism.
+          </li>
+          <li>
+            <strong>Local processing.</strong> All heuristic analyzers process your code entirely on
+            your machine. No network connection is established unless you explicitly configure an
+            external AI provider for semantic analysis mode.
+          </li>
+          <li>
+            <strong>Full transparency.</strong> The complete source code, including all detection rules,
+            is available on the
+            <a href="https://github.com/AiCodeDetector/manan-kanchu-code-ai" target="_blank" rel="noopener noreferrer">GitHub repository</a>.
+            See the
+            <a href="https://github.com/AiCodeDetector/manan-kanchu-code-ai/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md</a>
+            file for the full privacy policy.
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ RESOURCES ═══════════════════════════════════════════ -->
+    <section class="section alt" id="resources">
+      <div class="container">
+
+        <h2>Resources</h2>
+
+        <div class="card-grid card-grid--2">
+          <div class="card">
+            <h3>Downloads &amp; Source Code</h3>
+            <ul>
+              <li>
+                <a href="https://marketplace.visualstudio.com/items?itemName=sergioide007.manan-kanchu-code-ai" target="_blank" rel="noopener noreferrer">
+                  VS Code Marketplace — manan-kanchu-code-ai
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/AiCodeDetector/manan-kanchu-code-ai" target="_blank" rel="noopener noreferrer">
+                  GitHub Repository
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/AiCodeDetector/manan-kanchu-code-ai/issues" target="_blank" rel="noopener noreferrer">
+                  Report an Issue
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Related Tools</h3>
+            <ul>
+              <li>
+                <a href="/en/tools/alpaquitay/">
+                  Alpaquitay AI — Complementary code assistance extension
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════ FOOTER ═══════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        <a href="mailto:support@specsolid.com">support@specsolid.com</a>
+      </p>
+      <p>© 2026 SpecSolid · Open project under the MIT license</p>
+    </div>
+  </footer>
+
+</body>
+</html>

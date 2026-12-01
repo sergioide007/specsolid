@@ -499,7 +499,7 @@
       var url = 'https://api.mymemory.translated.net/get'
         + '?q=' + encodeURIComponent(text.slice(0, 400))
         + '&langpair=' + from + '|' + to
-        + '&de=sergioide007%40gmail.com';
+        + '&de=support%40specsolid.com';
       var res = await fetch(url, { signal: ctrl.signal });
       clearTimeout(tid);
       if (!res.ok) return '';

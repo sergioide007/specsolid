@@ -42,12 +42,15 @@
   justify-content: center;
   padding: 56px 16px 16px;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity .18s ease;
+  transition: opacity .18s ease, visibility 0s linear .18s;
 }
 .ss-overlay.ss-open {
   opacity: 1;
+  visibility: visible;
   pointer-events: all;
+  transition: opacity .18s ease;
 }
 
 /* ── MODAL CONTAINER ── */
@@ -495,9 +498,10 @@
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
-  transition: transform .26s cubic-bezier(.4,0,.2,1);
+  visibility: hidden;
+  transition: transform .26s cubic-bezier(.4,0,.2,1), visibility 0s linear .26s;
 }
-.ss-interview.ss-iv-open { transform: translateX(0); }
+.ss-interview.ss-iv-open { transform: translateX(0); visibility: visible; transition: transform .26s cubic-bezier(.4,0,.2,1); }
 
 /* ── INTERVIEW HEADER ── */
 .ss-iv-header {

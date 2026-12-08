@@ -1239,6 +1239,7 @@
     }
     if (e.key === 'Escape') {
       if (_overlay && _overlay.classList.contains('ss-open')) closeSearch();
+      else if (_ivPanel && _ivPanel.classList.contains('ss-iv-open')) closeInterview();
     }
   });
 

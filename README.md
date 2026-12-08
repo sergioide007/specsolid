@@ -7,7 +7,6 @@ Herramientas, currículo abierto de DevOps y un libro para arquitectos senior.
 
 [![Sitio](https://img.shields.io/website?url=https%3A%2F%2Fwww.specsolid.com&label=specsolid.com&up_color=00a872&down_color=c01f45)](https://www.specsolid.com)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-00a872)](LICENSE)
-[![Patrocinar](https://img.shields.io/badge/patrocinar-GitHub%20Sponsors-ea4aaa)](https://github.com/sponsors/sergioide007)
 [![Contribuciones](https://img.shields.io/badge/contribuciones-bienvenidas-1a5fe4)](#contribuir)
 
 [**Sitio web**](https://www.specsolid.com) ·
@@ -21,7 +20,7 @@ Herramientas, currículo abierto de DevOps y un libro para arquitectos senior.
 
 ## ¿Qué es SpecSolid?
 
-SpecSolid investiga y comparte una forma de construir software cuando la IA escribe parte del código: **escribir primero una especificación precisa**, para que la IA sea un multiplicador predecible y no una apuesta. Todo se publica de forma abierta, con fines educativos y comunitarios, desde Pucallpa, Perú.
+SpecSolid investiga y comparte una forma de construir software cuando la IA escribe parte del código: **escribir primero una especificación precisa**, para que la IA sea un multiplicador predecible y no una apuesta. Todo se publica de forma abierta, con fines educativos y comunitarios.
 
 > **In short (EN):** SpecSolid is an open engineering lab around Spec-Driven Development: AI tooling, a free DevOps curriculum (12 sections, 41+ guides) and a book on multi-agent systems. This repository contains the source of [specsolid.com](https://www.specsolid.com).
 
@@ -48,7 +47,7 @@ flowchart TB
   subgraph COM["Comunidad"]
     direction TB
     R["Repositorio abierto · MIT"]
-    P["GitHub Sponsors"]
+    P["Soporte comunitario"]
   end
 
   SDD --> HERR
@@ -149,7 +148,7 @@ Para reportar errores de Alpaquitay AI usa su [repositorio](https://github.com/s
 SpecSolid y Alpaquitay AI son proyectos **sin fines comerciales** de código abierto.
 
 - **Propósito educativo:** el contenido y el código son para educación, investigación y mejora personal.
-- **Apoyo:** si te resulta útil, puedes ayudar a mantenerlo con [GitHub Sponsors](https://github.com/sponsors/sergioide007).
+- **Apoyo:** si te resulta útil, puedes escribir al equipo en [support@specsolid.com](mailto:support@specsolid.com) o contribuir en GitHub.
 - Este proyecto no representa las opiniones ni los servicios de ninguna organización ni afiliación profesional actual de sus colaboradores.
 
 ## Licencia
@@ -160,7 +159,7 @@ Distribuido bajo la [licencia MIT](LICENSE).
 
 <div align="center">
 
-Desarrollado por [Sergio Pérez Ruiz](https://github.com/sergioide007) · Pucallpa, Perú<br>
+Hecho por el equipo de SpecSolid<br>
 <sub>Si este trabajo te sirve, una ⭐ ayuda a que más personas lo encuentren.</sub>
 
 </div>
